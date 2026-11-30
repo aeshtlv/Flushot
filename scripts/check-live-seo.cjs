@@ -104,12 +104,18 @@ async function main() {
   if (!/^Allow: \/$/m.test(robots.text)) problems.push('robots.txt does not allow the site')
   ok.push('robots.txt: allows the site and names the sitemap')
 
-  // The landing page has to link to all of them, or they are reachable only through the sitemap.
+  // The landing page no longer links to the guides — the block and the footer that carried those links
+  // were removed on request. They remain reachable through the sitemap and from each other, which the
+  // checks above verify. Recorded as a note so the trade-off is visible rather than forgotten.
   const home = await get(`${BASE}/`)
-  for (const slug of PAGES) {
-    if (!home.text.includes(`href="${slug}/"`)) problems.push(`the landing page does not link to ${slug}/`)
+  const linked = PAGES.filter((slug) => home.text.includes(`href="${slug}/"`))
+  if (linked.length === 0) {
+    ok.push("the guides are reachable through the sitemap, not from the landing page")
+  } else if (linked.length < PAGES.length) {
+    problems.push(`the landing page links to ${linked.length} of ${PAGES.length} guides, which reads as an oversight`)
+  } else {
+    ok.push("the landing page links to all three pages")
   }
-  ok.push('the landing page links to all three pages')
 
   for (const line of ok) console.log(`  ok    ${line}`)
   if (problems.length) {
