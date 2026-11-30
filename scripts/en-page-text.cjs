@@ -35,9 +35,6 @@ module.exports = [
   ['>Скриншоты<', '>Screenshots<'],
   ['>Вопросы<', '>Questions<'],
   ['>Скачать<', '>Download<'],
-  ['>Приватность<', '>Privacy<'],
-  ['>Бесплатный скриншотер<', '>Free screenshot tool<'],
-  ['>Скруглённые углы<', '>Rounded corners<'],
   ['aria-label="Переключить на светлую тему"', 'aria-label="Switch to light theme"'],
 
   // Hero
@@ -515,8 +512,6 @@ module.exports = [
   ['105 МБ · без регистрации · без аналитики', '105 MB · no sign-up · no analytics'],
 
   // Footer
-  ['>Версия 2.5.6 · © 2026 Flushot<', '>Version 2.5.6 · © 2026 Flushot<'],
-  ['aria-label="Навигация в подвале"', 'aria-label="Footer navigation"'],
 
   // JSON-LD
   [

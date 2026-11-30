@@ -1037,10 +1037,16 @@ function checkMetrics() {
     if (!sitemap.includes(loc)) fail(`sitemap.xml does not list ${loc}`)
   }
 
-  for (const page of ['index.html', 'en/index.html']) {
-    if (!/href="(?:\.\.\/)?privacy\.html"/.test(read(page))) {
-      fail(`${page} has no footer link to the privacy policy`)
-    }
+  // The footer was removed, and with it the standing link to the policy. What remains is the link in
+  // the cookie banner, which every visitor sees before deciding — so the policy is still reachable, but
+  // through metrics.js rather than through the page markup. Checked there, because checking the markup
+  // would now report a policy that is in fact reachable.
+  const metrics = read('metrics.js')
+  if (!/privacy:\s*'privacy\.html'/.test(metrics)) {
+    fail('metrics.js no longer links to the privacy policy, so nothing on the landing page does')
+  }
+  if (!/privacy:\s*'\.\.\/privacy\.html'/.test(metrics)) {
+    fail('metrics.js has no privacy link for the English page')
   }
 
   notes.push(
@@ -1287,15 +1293,20 @@ function checkSearchPages() {
     }
   }
 
-  // The landing page links to all of them, in both languages.
+  // The landing page no longer links to the guides: the block that introduced them and the footer that
+  // repeated them were both removed on request. They are reachable through the sitemap and from each
+  // other, which is what the checks above verify — so this is a note rather than a requirement, and it
+  // records the consequence instead of hiding it.
   for (const file of ["index.html", "en/index.html"]) {
     const html = read(file)
     const targets = new Set(
       [...html.matchAll(/href="([^"]+)"/g)].map((match) => resolve(file, match[1])).filter(Boolean)
     )
-    for (const page of PAGES) {
-      const expected = file.startsWith("en/") ? `en/${page.slug}` : page.slug
-      if (!targets.has(expected)) fail(`${file} does not link to ${expected}/`)
+    const linked = PAGES.filter((page) => targets.has(file.startsWith("en/") ? `en/${page.slug}` : page.slug))
+    if (linked.length === 0) {
+      notes.push(`${file} links to none of the guides; they are reachable from the sitemap only`)
+    } else if (linked.length < PAGES.length) {
+      fail(`${file} links to some guides but not all, which reads as an oversight`)
     }
   }
 
@@ -1331,7 +1342,8 @@ function checkVersionStamps() {
       ['the header badge', /<span class="brand__ver">([^<]*)<\/span>/],
       ['the hero line', /class="eyebrow"[^>]*>([^<]*)</],
       ['the download heading', /id="download-title">([^<]*)</],
-      ['the footer', /<div class="footer__brand">[\s\S]*?<span>([^<]*)<\/span>/],
+      // The footer used to carry a fifth stamp. It was removed with the footer, and four places are
+      // still more than enough to catch a release that shipped with the wrong number.
       ['the structured data', /"softwareVersion": "([^"]*)"/]
     ]
 
