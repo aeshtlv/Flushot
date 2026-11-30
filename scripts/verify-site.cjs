@@ -1342,8 +1342,7 @@ function checkVersionStamps() {
       ['the header badge', /<span class="brand__ver">([^<]*)<\/span>/],
       ['the hero line', /class="eyebrow"[^>]*>([^<]*)</],
       ['the download heading', /id="download-title">([^<]*)</],
-      // The footer used to carry a fifth stamp. It was removed with the footer, and four places are
-      // still more than enough to catch a release that shipped with the wrong number.
+      ['the footer', /<div class="footer__brand">[\s\S]*?<span>([^<]*)<\/span>/],
       ['the structured data', /"softwareVersion": "([^"]*)"/]
     ]
 

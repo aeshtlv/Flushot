@@ -508,6 +508,7 @@ module.exports = [
     'If you do not like it, deleting it takes as little effort as unpacking did.',
   ],
   ['Скачать Flushot 2.5.6', 'Download Flushot 2.5.6'],
+  ['>Версия 2.5.6 · © 2026 Flushot<', '>Version 2.5.6 · © 2026 Flushot<'],
   ['>Сначала вопросы<', '>Questions first<'],
   ['105 МБ · без регистрации · без аналитики', '105 MB · no sign-up · no analytics'],
 
