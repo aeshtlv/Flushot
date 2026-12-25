@@ -66,7 +66,7 @@ The binaries are not code-signed, so SmartScreen warns on first launch: **More i
 That is standard behaviour for an unsigned executable.
 
 <!-- downloads:begin -->
-Downloaded from GitHub for **v2.5.6**: 41 — 6 portable.zip, 8 win64.zip, 27 x64.exe. 146 in total. These are downloads, not installs.
+Downloaded from GitHub for **v2.5.6**: 42 — 7 portable.zip, 8 win64.zip, 27 x64.exe. 147 in total. These are downloads, not installs.
 <!-- downloads:end -->
 
 That number updates itself: once a day the `Download counter` workflow copies it from GitHub into
