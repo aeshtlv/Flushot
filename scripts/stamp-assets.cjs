@@ -132,22 +132,25 @@ function rewrite(source, pattern) {
 const PAGES = [
   // Icons are referenced by property, not by attribute.
   ['site.webmanifest', /("src"\s*:\s*")([^"]+)(")/g],
-  // href, src, and content on the social preview: stylesheets, scripts, images.
-  ['index.html', /((?:href|src|content)=")([^"]+)(")/g],
+  // href, src, srcset, and content on the social preview: stylesheets, scripts, images.
+  // `srcset` was missing, so every WebP went out without a hash while the server let
+  // browsers keep it for a year — and the hero was fetched twice, preloaded under one URL
+  // and displayed under another. Each srcset here holds a single URL, never a list.
+  ['index.html', /((?:href|src|srcset|content)=")([^"]+)(")/g],
   // Generated from the Russian page by scripts/build-en-page.cjs, so it is
   // always stamped after it.
-  ['en/index.html', /((?:href|src|content)=")([^"]+)(")/g],
-  ['privacy.html', /((?:href|src|content)=")([^"]+)(")/g],
-  ['en/privacy.html', /((?:href|src|content)=")([^"]+)(")/g],
-  ['404.html', /((?:href|src|content)=")([^"]+)(")/g]
+  ['en/index.html', /((?:href|src|srcset|content)=")([^"]+)(")/g],
+  ['privacy.html', /((?:href|src|srcset|content)=")([^"]+)(")/g],
+  ['en/privacy.html', /((?:href|src|srcset|content)=")([^"]+)(")/g],
+  ['404.html', /((?:href|src|srcset|content)=")([^"]+)(")/g]
 ]
 
 // The search pages, in both languages. Read from the data rather than listed here, so a page added
 // to that file is stamped without a second edit — the omission this change exists to prevent.
 try {
   for (const page of require('./seo-pages.cjs').PAGES) {
-    PAGES.push([`${page.slug}/index.html`, /((?:href|src|content)=")([^"]+)(")/g])
-    PAGES.push([`en/${page.slug}/index.html`, /((?:href|src|content)=")([^"]+)(")/g])
+    PAGES.push([`${page.slug}/index.html`, /((?:href|src|srcset|content)=")([^"]+)(")/g])
+    PAGES.push([`en/${page.slug}/index.html`, /((?:href|src|srcset|content)=")([^"]+)(")/g])
   }
 } catch (error) {
   console.log(`search pages skipped: ${error.message}`)

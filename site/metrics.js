@@ -48,9 +48,13 @@
 
   var LANG = document.documentElement.lang === 'en' ? 'en' : 'ru';
 
-  // Both pages sit one level below the site root (index.html at the root, the
-  // English one in en/), so the privacy page is one directory away in each case.
-  //
+  // The pages that load this file sit at different depths: the root, en/, a search page's
+  // own directory, and en/ plus that. A path relative to the page was wrong on most of
+  // them — the English home page opened the Russian policy and the search pages had no
+  // policy next to them at all. This file is always at the site root, so its own address
+  // is the fixed point. Read now, because currentScript is null by the time a click runs.
+  var SITE_ROOT = document.currentScript ? document.currentScript.src : new URL('/', location.href).href;
+
   // The wording is the conventional one on purpose. Two earlier versions were worse:
   // a paragraph explaining the whole policy (262 characters, a third of a phone
   // screen, to ask a question whose answer is two buttons), and then "Count visits?"
@@ -71,7 +75,7 @@
       more: 'Details',
       accept: 'Accept',
       decline: 'Decline',
-      privacy: '../privacy.html'
+      privacy: 'en/privacy.html'
     }
   }[LANG];
 
@@ -166,7 +170,7 @@
 
     var link = document.createElement('a');
     link.className = 'consent__link';
-    link.href = text.privacy;
+    link.href = new URL(text.privacy, SITE_ROOT).href;
     link.textContent = text.more;
 
     line.append(ask, link);

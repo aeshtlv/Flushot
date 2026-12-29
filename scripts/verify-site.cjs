@@ -219,7 +219,7 @@ async function checkReferences() {
   const html = read('index.html')
 
   // Every <picture> WebP source must sit next to a PNG fallback with the same box.
-  const pictureSources = [...html.matchAll(/<source srcset="assets\/([a-z-]+)\.webp"/g)].map((m) => m[1])
+  const pictureSources = [...html.matchAll(/<source srcset="assets\/([a-z-]+)\.webp(?:\?v=[0-9a-f]{8})?"/g)].map((m) => m[1])
   for (const name of pictureSources) {
     const webp = path.join(SITE, 'assets', `${name}.webp`)
     const png = path.join(SITE, 'assets', `${name}.png`)
@@ -284,7 +284,7 @@ async function checkEnglishPage() {
   if (!description) fail('en/index.html has no meta description')
   else if (/[\u0400-\u04FF]/.test(description[1])) fail('en/index.html has a Russian meta description')
 
-  const sources = [...html.matchAll(/<source srcset="([^"]+)\.webp"/g)].map((m) => m[1])
+  const sources = [...html.matchAll(/<source srcset="([^"?]+)\.webp(?:\?v=[0-9a-f]{8})?"/g)].map((m) => m[1])
   for (const source of sources) {
     if (!source.startsWith('../assets/en/')) {
       fail(`en/index.html shows a picture from "${source}", not from the English set`)
@@ -1045,7 +1045,7 @@ function checkMetrics() {
   if (!/privacy:\s*'privacy\.html'/.test(metrics)) {
     fail('metrics.js no longer links to the privacy policy, so nothing on the landing page does')
   }
-  if (!/privacy:\s*'\.\.\/privacy\.html'/.test(metrics)) {
+  if (!/privacy:\s*'en\/privacy\.html'/.test(metrics) || !metrics.includes('new URL(text.privacy, SITE_ROOT)')) {
     fail('metrics.js has no privacy link for the English page')
   }
 
@@ -1428,9 +1428,14 @@ async function checkAssetStamps() {
   const ASSET = /\.(css|js|mjs|png|webp|jpg|jpeg|avif|svg|ico|woff2|webmanifest)$/
   const UNSTAMPED = new Set(['robots.txt', 'sitemap.xml', 'index.html', '404.html'])
 
-  for (const page of ['index.html', 'en/index.html', 'privacy.html', 'en/privacy.html', '404.html']) {
+  const pages = ['index.html', 'en/index.html', 'privacy.html', 'en/privacy.html', '404.html']
+  for (const { slug } of require('./seo-pages.cjs').PAGES) {
+    pages.push(`${slug}/index.html`, `en/${slug}/index.html`)
+  }
+
+  for (const page of pages) {
     const html = read(page)
-    const pattern = /(?:href|src|content)="([^"]+)"/g
+    const pattern = /(?:href|src|srcset|content)="([^"]+)"/g
     let match
     let checked = 0
     while ((match = pattern.exec(html)) !== null) {

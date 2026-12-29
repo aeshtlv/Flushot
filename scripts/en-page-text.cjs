@@ -106,7 +106,7 @@ module.exports = [
   ['>Свои горячие клавиши<', '>Your own hotkeys<'],
   [
     'Все три клавиши назначаются в настройках — любые, какие удобны. Хоть Print Screen, хоть F1.',
-    'Both keys are assigned in the settings — whatever suits you. Print Screen or F1, either works.',
+    'All three keys are assigned in the settings — whatever suits you. Print Screen or F1, either works.',
   ],
   ['>Print Screen · F1 · любая<', '>Print Screen · F1 · anything<'],
   ['>Рамка, тень, углы<', '>Frame, shadow, corners<'],
@@ -211,7 +211,7 @@ module.exports = [
   ['>Клавиши — ваши, а не наши<', '>The keys are yours, not ours<'],
   [
     'В текстах выше написаны значения по умолчанию. Это именно значения по умолчанию: все три\n          клавиши меняются в настройках на любые удобные. Ниже — рабочая демонстрация: нажмите «Изменить» и введите сочетание.',
-    'The text above shows the default values. They really are defaults: both keys can be changed in the settings to whatever suits you. Below is a working demonstration: press “Change” and type a shortcut.',
+    'The text above shows the default values. They really are defaults: all three keys can be changed in the settings to whatever suits you. Below is a working demonstration: press “Change” and type a shortcut.',
   ],
   ['>Снимок области<', '>Region screenshot<'],
   ['>Выделить прямоугольник мышью<', '>Drag a rectangle with the mouse<'],
@@ -308,7 +308,7 @@ module.exports = [
     '>Save folder and mode: straight to the folder, ask, or clipboard only<',
   ],
   ['>Формат: PNG без потерь, JPEG или WebP<', '>Format: lossless PNG, JPEG or WebP<'],
-  ['>Обе горячие клавиши и автозапуск<', '>Both hotkeys and autostart<'],
+  ['>Все три горячие клавиши и автозапуск<', '>All three hotkeys and autostart<'],
   ['>Язык интерфейса: русский или английский<', '>Interface language: Russian or English<'],
 
   // Multiple monitors
@@ -404,7 +404,7 @@ module.exports = [
   ['>Можно ли поменять горячие клавиши?<', '>Can the hotkeys be changed?<'],
   [
     'Да, все три. Если сочетание занято другой программой, Flushot так и скажет.',
-    'Yes, both. If another program already owns that shortcut, Flushot says so.',
+    'Yes, all three. If another program already owns that shortcut, Flushot says so.',
   ],
   [
     'А вот <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> назначить не получится ни у нас, ни у кого-либо ещё: пока в Windows установлены «Ножницы», это сочетание принадлежит им. Настройки назовут хозяина и предложат два выхода: удалить «Ножницы» или набрать другое сочетание.',
